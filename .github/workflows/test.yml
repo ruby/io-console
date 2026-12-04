@@ -45,7 +45,8 @@ jobs:
     - name: Set up Ruby ${{ matrix.ruby }}
       uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
       with:
-        ruby-version: ${{ matrix.ruby }}
+        # TruffleRuby 40.1.0 does not export rb_io_read_pending
+        ruby-version: ${{ matrix.ruby == 'truffleruby' && 'truffleruby-40.0.0' || matrix.ruby }}
         rubygems: latest
     - name: Experiment with a manual bundle install
       run: bundle install
