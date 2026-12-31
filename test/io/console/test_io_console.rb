@@ -320,10 +320,22 @@ class TestIO_Console
         if min = s.console_mode.min
           assert_equal(1, min)
           assert_equal(2, s.raw(min: 2) {s.console_mode.min})
+          assert_equal(0, s.raw(min: -1) {s.console_mode.min})
+          assert_equal(255, s.raw(min: 255) {s.console_mode.min})
+          assert_equal(255, s.raw(min: 256) {s.console_mode.min})
+          mode = s.console_mode
+          mode.min = -1
+          assert_equal(0, mode.min)
         end
         if time = s.console_mode.time
           assert_equal(0, time)
           assert_equal(3.1, s.raw(time: 3.14r) {s.console_mode.time})
+          assert_equal(0, s.raw(time: -1) {s.console_mode.time})
+          assert_equal(25.5r, s.raw(time: 25.5r) {s.console_mode.time})
+          assert_equal(25.5r, s.raw(time: 25.6r) {s.console_mode.time})
+          mode = s.console_mode
+          mode.time = -1
+          assert_equal(0, mode.time)
         end
       ensure
         s.console_mode = original if original

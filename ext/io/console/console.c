@@ -194,8 +194,8 @@ to_vtime(VALUE vtime)
 static unsigned char
 clamp_uchar(int n)
 {
-    if ((unsigned int)n >= UCHAR_MAX) n = UCHAR_MAX;
-    else if (n < 0) n = 0;
+    if (n < 0) n = 0;
+    else if (n > UCHAR_MAX) n = UCHAR_MAX;
     return (unsigned char)n;
 }
 
